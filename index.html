@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RustChain Explorer - Miner Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⛓️</span>
+                <h1>RustChain Explorer</h1>
+            </div>
+            <nav class="nav">
+                <a href="#miners" class="nav-link active">Miners</a>
+                <a href="#" class="nav-link">Blocks</a>
+                <a href="#" class="nav-link">Transactions</a>
+            </nav>
+            <div class="network-status">
+                <span class="status-dot online"></span>
+                <span class="status-text">Mainnet</span>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Active Miners</div>
+                <div class="stat-value" id="activeMiners">-</div>
+                <div class="stat-change">Live</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Current Epoch</div>
+                <div class="stat-value" id="currentEpoch">-</div>
+                <div class="stat-change" id="epochProgress">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Online Rate</div>
+                <div class="stat-value" id="onlineRate">-</div>
+                <div class="stat-change">Last 24h</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Supply</div>
+                <div class="stat-value" id="totalSupply">-</div>
+                <div class="stat-change">RTC</div>
+            </div>
+        </section>
+
+        <!-- Miners Table -->
+        <section class="miners-section">
+            <div class="section-header">
+                <h2>Active Miners</h2>
+                <div class="actions">
+                    <button class="btn btn-refresh" id="refreshBtn">
+                        <span class="refresh-icon">↻</span>
+                        Refresh
+                    </button>
+                    <span class="last-update" id="lastUpdate">Last updated: -</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="miners-table" id="minersTable">
+                    <thead>
+                        <tr>
+                            <th data-sort="miner">Miner <span class="sort-icon">↕</span></th>
+                            <th data-sort="hardware_type">Architecture <span class="sort-icon">↕</span></th>
+                            <th data-sort="antiquity_multiplier">Multiplier <span class="sort-icon">↕</span></th>
+                            <th data-sort="last_attest">Last Attestation <span class="sort-icon">↕</span></th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="minersTableBody">
+                        <tr>
+                            <td colspan="5" class="loading">Loading miners data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>RustChain Block Explorer | Built for Bounty #686</p>
+            <p>Wallet: RTC0a0ef2d2293786e6cdfbeede5cc29bbd686b0b40</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
